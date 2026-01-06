@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Morgan | Senior Cybersecurity Specialist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff9d;
+            --primary-dark: #00cc7a;
+            --secondary: #0a0a0f;
+            --accent: #1a1a2e;
+            --accent-light: #2d2d44;
+            --text: #e0e0e0;
+            --text-dim: #aaaaaa;
+            --danger: #ff375f;
+            --warning: #ffb443;
+            --info: #43b0ff;
+            --success: #00ff9d;
+            --dark-bg: #050510;
+            --card-bg: rgba(26, 26, 46, 0.7);
+            --glass-bg: rgba(10, 10, 15, 0.85);
+            --glow: 0 0 15px var(--primary), 0 0 30px rgba(0, 255, 157, 0.3);
+            --glow-subtle: 0 0 10px rgba(0, 255, 157, 0.2);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--secondary);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 157, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(67, 176, 255, 0.05) 0%, transparent 20%);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--info));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            box-shadow: var(--glow-subtle);
+        }
+
+        .section-title {
+            margin-bottom: 3rem;
+        }
+
+        /* Enhanced Matrix Background */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .binary-stream {
+            position: absolute;
+            color: rgba(0, 255, 157, 0.1);
+            font-size: 1.2rem;
+            font-family: 'JetBrains Mono', monospace;
+            user-select: none;
+            white-space: nowrap;
+            animation: binaryFlow linear infinite;
+        }
+
+        @keyframes binaryFlow {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Cyber Grid Overlay */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* Advanced Navbar */
+        .cyber-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: transparent;
+            background: linear-gradient(90deg, var(--primary), var(--info));
+            -webkit-background-clip: text;
+            text-decoration: none;
+            letter-spacing: 2px;
+            position: relative;
+            padding-right: 10px;
+        }
+
+        .logo:after {
+            content: '|';
+            position: absolute;
+            right: 0;
+            color: var(--primary);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:before,
+        .nav-links a.active:before {
+            left: 0;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+
+        .nav-cta {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: var(--secondary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 157, 0.5);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 4px 0;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            padding: 8rem 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Enhanced Hero Section */
+        .cyber-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+            padding: 3rem 0;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-highlight {
+            color: var(--primary);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+
+        .cyber-badges {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--card-bg);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            transition: var(--transition);
+        }
+
+        .badge:hover {
+            border-color: var(--primary);
+            box-shadow: var(--glow-subtle);
+            transform: translateY(-3px);
+        }
+
+        .hero-viz {
+            position: relative;
+            height: 400px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            box-shadow: var(--glow-subtle);
+        }
+
+        .viz-element {
+            position: absolute;
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            border-radius: 5px;
+        }
+
+        /* Enhanced Cards */
+        .cyber-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 157, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .cyber-card:hover:before {
+            left: 100%;
+        }
+
+        .cyber-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-meter {
+            margin-top: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--info));
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .skill-level:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 3rem auto;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: var(--glow);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -50px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -50px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: var(--glow-subtle);
+        }
+
+        /* Terminal Window */
+        .terminal {
+            background: var(--dark-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            margin: 2rem 0;
+        }
+
+        .terminal-header {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 8px;
+            margin-right: 1rem;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: var(--danger); }
+        .dot-yellow { background: var(--warning); }
+        .dot-green { background: var(--success); }
+
+        .terminal-body {
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .terminal-prompt {
+            color: var(--primary);
+        }
+
+        .terminal-command {
+            color: var(--info);
+        }
+
+        /* Footer */
+        .cyber-footer {
+            background: var(--dark-bg);
+            padding: 3rem 2rem;
+            margin-top: 6rem;
+            border-top: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            color: var(--primary);
+            border-radius: 10px;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: var(--glow);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cyber-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transition: var(--transition);
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -6px);
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .page {
+                padding: 7rem 1rem 3rem;
+            }
+
+            .timeline:before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: -40px;
+            }
+        }
+
+        /* Custom Animations */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 255, 157, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Advanced Cyber Background -->
+    <div class="cyber-bg" id="cyber-bg"></div>
+    <div class="cyber-grid"></div>
+
+    <!-- Professional Navigation -->
+    <nav class="cyber-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">CYBEROPS</a>
+            
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link active" data-page="home">HOME</a></li>
+                <li><a href="#about" class="nav-link" data-page="about">ABOUT</a></li>
+                <li><a href="#expertise" class="nav-link" data-page="expertise">EXPERTISE</a></li>
+                <li><a href="#experience" class="nav-link" data-page="experience">EXPERIENCE</a></li>
+                <li><a href="#contact" class="nav-link" data-page="contact">CONTACT</a></li>
+                <li><a href="#" class="nav-cta">SECURE CONNECT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="cyber-hero">
+            <div class="hero-content">
+                <h1>Anil Bajracharya</h1>
+                <h2>Senior Cybersecurity Specialist</h2>
+                <p class="hero-tagline">
+                    <span class="hero-highlight">Zero Trust Architect</span> with 12+ years experience securing critical infrastructure for Fortune 100 companies. Specializing in <span class="hero-highlight">advanced threat intelligence</span>, <span class="hero-highlight">incident response</span>, and <span class="hero-highlight">secure cloud migration</span>.
+                </p>
+                
+                <div class="cyber-badges">
+                    <div class="badge">CISSP</div>
+                    <div class="badge">CEH Master</div>
+                    <div class="badge">OSCP</div>
+                    <div class="badge">AWS Security</div>
+                    <div class="badge">Azure Security</div>
+                    <div class="badge">GDPR Expert</div>
+                </div>
+                
+                <a href="#contact" class="nav-cta" style="display: inline-block; margin-top: 1rem;">REQUEST SECURITY AUDIT</a>
+            </div>
+            
+            <div class="hero-viz" id="hero-viz">
+                <!-- Visualization will be generated by JS -->
+            </div>
+        </div>
+        
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <div class="terminal-dot dot-red"></div>
+                    <div class="terminal-dot dot-yellow"></div>
+                    <div class="terminal-dot dot-green"></div>
+                </div>
+                <span>security-terminal — bash — 80×24</span>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-line">
+                    <span class="terminal-prompt">root@cyberops:~$</span>
+                    <span class="terminal-command"> whois alex-morgan</span>
+                </div>
+                <div class="terminal-output">
+                    <p>> NAME: Alex Morgan</p>
+                    <p>> TITLE: Principal Security Consultant</p>
+                    <p>> SPECIALIZATION: Cloud Security, Threat Hunting, Digital Forensics</p>
+                    <p>> CURRENT: Leading security team at GlobalTech Inc.</p>
+                    <p>> STATUS: <span style="color: var(--success)">● AVAILABLE FOR CONSULTATION</span></p>
+                </div>
+                <div class="terminal-line">
+                    <span class="terminal-prompt">root@cyberops:~$</span>
+                    <span class="terminal-command"> _</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+        <h2 class="section-title">PROFESSIONAL PROFILE</h2>
+        
+        <div class="cyber-card">
+            <div class="card-icon">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h3>Security Philosophy</h3>
+            <p>I believe in a proactive, intelligence-driven approach to cybersecurity. Security isn't just about building walls; it's about understanding the adversary, anticipating attacks, and creating resilient systems that can withstand and recover from breaches.</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div>
+                    <h4>Core Principles</h4>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-check" style="color: var(--primary); position: absolute; left: 0;"></i>
+                            Zero Trust Architecture
+                        </li>
+                        <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-check" style="color: var(--primary); position: absolute; left: 0;"></i>
+                            Defense in Depth
+                        </li>
+                        <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-check" style="color: var(--primary); position: absolute; left: 0;"></i>
+                            Privacy by Design
+                        </li>
+                        <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-check" style="color: var(--primary); position: absolute; left: 0;"></i>
+                            Continuous Monitoring
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Methodology</h4>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-bullseye" style="color: var(--info); position: absolute; left: 0;"></i>
+                            Threat Modeling & Risk Assessment
+                        </li>
+                        <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-search" style="color: var(--info); position: absolute; left: 0;"></i>
+                            Penetration Testing & Red Teaming
+                        </li>
+                        <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-brain" style="color: var(--info); position: absolute; left: 0;"></i>
+                            Security Intelligence & Analytics
+                        </li>
+                        <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-history" style="color: var(--info); position: absolute; left: 0;"></i>
+                            Incident Response Planning
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <h2 style="margin-top: 4rem;">TECHNICAL MASTERY</h2>
+        <div class="skills-grid">
+            <div class="cyber-card">
+                <h4>Cloud Security</h4>
+                <div class="skill-meter">
+                    <div class="skill-level" style="width: 95%"></div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-dim);">AWS, Azure, GCP, Kubernetes Security, Container Security, Serverless Architecture</p>
+            </div>
+            <div class="cyber-card">
+                <h4>Network Defense</h4>
+                <div class="skill-meter">
+                    <div class="skill-level" style="width: 92%"></div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-dim);">Firewalls, IDS/IPS, VPN, Zero Trust Network, SD-WAN, Network Segmentation</p>
+            </div>
+            <div class="cyber-card">
+                <h4>Threat Intelligence</h4>
+                <div class="skill-meter">
+                    <div class="skill-level" style="width: 88%"></div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-dim);">OSINT, Dark Web Monitoring, Threat Hunting, SIEM, SOAR, Malware Analysis</p>
+            </div>
+            <div class="cyber-card">
+                <h4>Compliance & Governance</h4>
+                <div class="skill-meter">
+                    <div class="skill-level" style="width: 90%"></div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-dim);">ISO 27001, NIST, GDPR, HIPAA, PCI-DSS, Risk Management, Security Policies</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Page -->
+    <section id="expertise" class="page">
+        <h2 class="section-title">SPECIALIZED EXPERTISE</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <h3>Cloud Security Architecture</h3>
+                <p>Design and implementation of secure cloud environments with emphasis on identity management, data protection, and continuous compliance monitoring.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge">AWS Security Hub</span>
+                    <span class="badge">Azure Sentinel</span>
+                    <span class="badge">GCP Security</span>
+                </div>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-skull-crossbones"></i>
+                </div>
+                <h3>Advanced Threat Hunting</h3>
+                <p>Proactive search for malicious activity that evades traditional security solutions using behavioral analytics and custom detection rules.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge">EDR Solutions</span>
+                    <span class="badge">Behavioral Analytics</span>
+                    <span class="badge">Custom Detections</span>
+                </div>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3>Security Compliance</h3>
+                <p>Development of comprehensive security programs aligned with regulatory requirements and industry best practices.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge">ISO 27001</span>
+                    <span class="badge">NIST CSF</span>
+                    <span class="badge">GDPR</span>
+                </div>
+            </div>
+        </div>
+        
+        <h2>SECURITY PROJECTS</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div class="cyber-card">
+                <h4>Global Bank Security Overhaul</h4>
+                <p style="color: var(--text-dim); font-size: 0.9rem; margin: 1rem 0;">Led complete security transformation for multinational banking institution</p>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-check-circle" style="color: var(--success); position: absolute; left: 0;"></i>
+                        Reduced security incidents by 78%
+                    </li>
+                    <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-check-circle" style="color: var(--success); position: absolute; left: 0;"></i>
+                        Achieved ISO 27001 certification
+                    </li>
+                    <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-check-circle" style="color: var(--success); position: absolute; left: 0;"></i>
+                        Implemented automated threat detection
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="cyber-card">
+                <h4>Healthcare Data Protection</h4>
+                <p style="color: var(--text-dim); font-size: 0.9rem; margin: 1rem 0;">Designed and implemented HIPAA-compliant security architecture for healthcare provider</p>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-check-circle" style="color: var(--success); position: absolute; left: 0;"></i>
+                        Encrypted 2.5M patient records
+                    </li>
+                    <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-check-circle" style="color: var(--success); position: absolute; left: 0;"></i>
+                        Reduced breach risk by 92%
+                    </li>
+                    <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-check-circle" style="color: var(--success); position: absolute; left: 0;"></i>
+                        Implemented real-time monitoring
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="cyber-card">
+                <h4>E-commerce Fraud Prevention</h4>
+                <p style="color: var(--text-dim); font-size: 0.9rem; margin: 1rem 0;">Developed ML-based fraud detection system for global e-commerce platform</p>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-check-circle" style="color: var(--success); position: absolute; left: 0;"></i>
+                        Reduced fraud losses by $12M annually
+                    </li>
+                    <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-check-circle" style="color: var(--success); position: absolute; left: 0;"></i>
+                        False positive rate under 0.5%
+                    </li>
+                    <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-check-circle" style="color: var(--success); position: absolute; left: 0;"></i>
+                        Real-time transaction analysis
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Page -->
+    <section id="experience" class="page">
+        <h2 class="section-title">PROFESSIONAL JOURNEY</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot pulse"></div>
+                <div class="timeline-content cyber-card">
+                    <h4>Principal Security Consultant</h4>
+                    <h5 style="color: var(--info); margin-bottom: 0.5rem;">CyberShield Solutions | 2021 - Present</h5>
+                    <p>Leading cloud security transformation projects for Fortune 500 clients. Developing advanced threat detection frameworks and zero trust architectures.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="badge">Cloud Security</span>
+                        <span class="badge">Zero Trust</span>
+                        <span class="badge">Threat Intelligence</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content cyber-card">
+                    <h4>Head of Security Operations</h4>
+                    <h5 style="color: var(--info); margin-bottom: 0.5rem;">GlobalTech Inc. | 2018 - 2021</h5>
+                    <p>Managed global SOC team of 25 analysts. Reduced incident response time by 65% through automation and improved threat intelligence integration.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="badge">SOC Management</span>
+                        <span class="badge">Incident Response</span>
+                        <span class="badge">Automation</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content cyber-card">
+                    <h4>Senior Penetration Tester</h4>
+                    <h5 style="color: var(--info); margin-bottom: 0.5rem;">SecureCorp | 2015 - 2018</h5>
+                    <p>Conducted advanced penetration tests for financial and government clients. Discovered critical vulnerabilities in national infrastructure.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="badge">Penetration Testing</span>
+                        <span class="badge">Red Teaming</span>
+                        <span class="badge">Vulnerability Research</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content cyber-card">
+                    <h4>Network Security Engineer</h4>
+                    <h5 style="color: var(--info); margin-bottom: 0.5rem;">DefenseNet Systems | 2012 - 2015</h5>
+                    <p>Designed and implemented secure network architectures for military and intelligence clients. Developed custom security monitoring solutions.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="badge">Network Security</span>
+                        <span class="badge">IDS/IPS</span>
+                        <span class="badge">Cryptography</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 style="margin-top: 4rem;">PUBLICATIONS & RESEARCH</h2>
+        
+        <div class="cyber-card" style="margin-top: 2rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div>
+                    <h4>Conference Talks</h4>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-microphone" style="color: var(--primary); position: absolute; left: 0;"></i>
+                            Black Hat USA 2023: "Advanced Cloud Attack Vectors"
+                        </li>
+                        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-microphone" style="color: var(--primary); position: absolute; left: 0;"></i>
+                            DEF CON 31: "AI-Powered Threat Hunting"
+                        </li>
+                        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-microphone" style="color: var(--primary); position: absolute; left: 0;"></i>
+                            RSA Conference 2022: "Zero Trust in Hybrid Environments"
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Publications</h4>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-file-alt" style="color: var(--info); position: absolute; left: 0;"></i>
+                            "Modern Threat Intelligence Frameworks" - IEEE
+                        </li>
+                        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-file-alt" style="color: var(--info); position: absolute; left: 0;"></i>
+                            "Cloud Security Posture Management" - O'Reilly
+                        </li>
+                        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                            <i class="fas fa-file-alt" style="color: var(--info); position: absolute; left: 0;"></i>
+                            "Quantum-Resistant Cryptography" - Springer
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <h2 class="section-title">SECURE CONNECTION</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-top: 2rem;">
+            <div>
+                <div class="cyber-card">
+                    <h3>Contact Information</h3>
+                    <div style="margin-top: 2rem;">
+                        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                            <i class="fas fa-envelope" style="color: var(--primary); font-size: 1.5rem; margin-right: 1rem;"></i>
+                            <div>
+                                <div style="font-weight: 500;">Encrypted Email</div>
+                                <div style="color: var(--text-dim); font-size: 0.9rem;">contact@alexmorgan.sec</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                            <i class="fas fa-key" style="color: var(--primary); font-size: 1.5rem; margin-right: 1rem;"></i>
+                            <div>
+                                <div style="font-weight: 500;">PGP Key</div>
+                                <div style="color: var(--text-dim); font-size: 0.9rem;">0xAB3F9C2D1E5F7A8B</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                            <i class="fas fa-shield-alt" style="color: var(--primary); font-size: 1.5rem; margin-right: 1rem;"></i>
+                            <div>
+                                <div style="font-weight: 500;">Signal</div>
+                                <div style="color: var(--text-dim); font-size: 0.9rem;">+1-XXX-XXX-XXXX</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cyber-card" style="margin-top: 2rem;">
+                    <h4>Response Time</h4>
+                    <p style="margin: 1rem 0; color: var(--text-dim);">I typically respond within 24 hours for urgent security matters. For comprehensive security audits, please allow 3-5 business days for initial assessment.</p>
+                    <div style="display: flex; align-items: center; margin-top: 1.5rem;">
+                        <div style="width: 12px; height: 12px; background: var(--success); border-radius: 50%; margin-right: 10px; animation: pulse 2s infinite;"></div>
+                        <span>Currently accepting new clients</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="cyber-card">
+                    <h3>Send Secure Message</h3>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-input" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Organization</label>
+                            <input type="text" class="form-input" placeholder="Your company/organization">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Encrypted Email</label>
+                            <input type="email" class="form-input" placeholder="secure@domain.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Security Priority</label>
+                            <select class="form-input" required>
+                                <option value="">Select priority level</option>
+                                <option value="urgent">Urgent - Critical Security Incident</option>
+                                <option value="high">High - Security Audit/Assessment</option>
+                                <option value="medium">Medium - General Consultation</option>
+                                <option value="low">Low - Information Request</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-textarea" rows="5" placeholder="Describe your security needs..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="nav-cta" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                            <i class="fas fa-lock"></i> ENCRYPT & SEND MESSAGE
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="footer-content">
+            <div>
+                <h3>CYBEROPS</h3>
+                <p style="margin: 1rem 0; color: var(--text-dim); max-width: 300px;">Advanced cybersecurity consulting and threat intelligence services for enterprises and government agencies.</p>
+                
+                <div class="social-grid">
+                    <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-keybase"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Services</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="color: var(--text-dim); text-decoration: none; transition: var(--transition);">Security Architecture</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="color: var(--text-dim); text-decoration: none; transition: var(--transition);">Penetration Testing</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="color: var(--text-dim); text-decoration: none; transition: var(--transition);">Incident Response</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="color: var(--text-dim); text-decoration: none; transition: var(--transition);">Security Training</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4>Resources</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="color: var(--text-dim); text-decoration: none; transition: var(--transition);">Security Whitepapers</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="color: var(--text-dim); text-decoration: none; transition: var(--transition);">Threat Intelligence Reports</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="color: var(--text-dim); text-decoration: none; transition: var(--transition);">Security Tools</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="color: var(--text-dim); text-decoration: none; transition: var(--transition);">Blog & Research</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2023 CYBEROPS. All security services conducted under strict ethical guidelines and legal compliance.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #666;">This portfolio represents fictional cybersecurity professional for demonstration purposes.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Advanced Binary Matrix Background
+        const cyberBg = document.getElementById('cyber-bg');
+        
+        function createBinaryStream() {
+            const streamCount = Math.floor(window.innerWidth / 30);
+            
+            for (let i = 0; i < streamCount; i++) {
+                const stream = document.createElement('div');
+                stream.classList.add('binary-stream');
+                
+                // Random position
+                const left = Math.random() * 100;
+                stream.style.left = `${left}%`;
+                
+                // Random speed
+                const duration = Math.random() * 20 + 10;
+                stream.style.animationDuration = `${duration}s`;
+                
+                // Random delay
+                const delay = Math.random() * 5;
+                stream.style.animationDelay = `${delay}s`;
+                
+                // Create binary content
+                let binaryContent = '';
+                const length = Math.floor(Math.random() * 30) + 20;
+                for (let j = 0; j < length; j++) {
+                    binaryContent += Math.round(Math.random()) + ' ';
+                }
+                
+                stream.textContent = binaryContent;
+                cyberBg.appendChild(stream);
+            }
+        }
+        
+        // Initialize background
+        createBinaryStream();
+        
+        // Hero Visualization
+        const heroViz = document.getElementById('hero-viz');
+        
+        function createVizElements() {
+            const elementCount = 15;
+            
+            for (let i = 0; i < elementCount; i++) {
+                const element = document.createElement('div');
+                element.classList.add('viz-element');
+                
+                // Random size and position
+                const width = Math.random() * 80 + 20;
+                const height = Math.random() * 60 + 20;
+                const left = Math.random() * 80;
+                const top = Math.random() * 80;
+                
+                element.style.width = `${width}px`;
+                element.style.height = `${height}px`;
+                element.style.left = `${left}%`;
+                element.style.top = `${top}%`;
+                
+                // Random animation
+                const animationDuration = Math.random() * 5 + 3;
+                element.style.animation = `pulse ${animationDuration}s infinite`;
+                
+                heroViz.appendChild(element);
+            }
+        }
+        
+        // Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinksContainer = document.getElementById('nav-links');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Get target page
+                const targetPage = this.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show target page
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                    if (page.id === targetPage) {
+                        page.classList.add('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                navLinksContainer.classList.remove('active');
+                menuToggle.classList.remove('active');
+                
+                // Smooth scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinksContainer.classList.toggle('active');
+        });
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate encryption process
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-lock"></i> ENCRYPTING...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> MESSAGE SENT SECURELY';
+                submitBtn.style.background = 'linear-gradient(90deg, var(--success), var(--primary-dark))';
+                
+                // Reset form
+                setTimeout(() => {
+                    contactForm.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = 'linear-gradient(90deg, var(--primary), var(--primary-dark))';
+                    
+                    // Show confirmation
+                    alert('Secure message transmitted. You will receive an encrypted response within 24 hours.');
+                }, 2000);
+            }, 1500);
+        });
+        
+        // Terminal typing effect
+        const terminalLine = document.querySelector('.terminal-line:last-child .terminal-command');
+        const commands = [
+            ' security-status --check',
+            ' threat-intel --latest',
+            ' portfolio --show projects',
+            ' contact --initiate secure-channel',
+            ' clear'
+        ];
+        
+        let commandIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function typeTerminal() {
+            const currentCommand = commands[commandIndex];
+            
+            if (!isDeleting && charIndex <= currentCommand.length) {
+                terminalLine.textContent = currentCommand.substring(0, charIndex);
+                charIndex++;
+                setTimeout(typeTerminal, 50);
+            } else if (isDeleting && charIndex >= 0) {
+                terminalLine.textContent = currentCommand.substring(0, charIndex);
+                charIndex--;
+                setTimeout(typeTerminal, 30);
+            } else {
+                isDeleting = !isDeleting;
+                if (!isDeleting) {
+                    commandIndex = (commandIndex + 1) % commands.length;
+                }
+                setTimeout(typeTerminal, 1000);
+            }
+        }
+        
+        // Initialize effects
+        window.addEventListener('load', function() {
+            createVizElements();
+            setTimeout(typeTerminal, 1000);
+            
+            // Add scroll animation to elements
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe cyber cards
+            document.querySelectorAll('.cyber-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+        
+        // Update visualization on resize
+        window.addEventListener('resize', function() {
+            // Clear and recreate binary streams
+            while (cyberBg.firstChild) {
+                cyberBg.removeChild(cyberBg.firstChild);
+            }
+            createBinaryStream();
+            
+            // Clear and recreate viz elements
+            while (heroViz.firstChild) {
+                heroViz.removeChild(heroViz.firstChild);
+            }
+            createVizElements();
+        });
+    </script>
+</body>
+</html>
